@@ -2,6 +2,44 @@
 
 VisioQ static custom app
 
+### The static website
+
+The VisioQ website lives in this app as plain HTML, CSS and JavaScript — no
+framework and no server-side code.
+
+| Where | What |
+| --- | --- |
+| `visioq_new/public/site/` | The finished site: 31 `.html` pages, `css/`, `js/`, `img/`, `files/` |
+| `site-src/` | The source the pages are generated from |
+
+**View it:** with the bench running, open `/visioq-new` on a site that has this
+app installed (it redirects to `/assets/visioq_new/site/index.html`). Every link
+is relative, so you can also open `visioq_new/public/site/index.html` straight
+from disk, or copy that folder to any web host.
+
+**Change it:** edit the text in `site-src/data/*.mjs` or the page layouts in
+`site-src/pages.mjs` / `site-src/layout.mjs`, then rebuild:
+
+```bash
+cd apps/visioq_new
+node site-src/build.mjs
+```
+
+Do not edit the `.html` files by hand — the next build overwrites them. Styles
+(`css/`) and behaviour (`js/site.js`) are not generated; edit those directly.
+
+**Pages:** Home, About, Contact, News & Events, Projects, Privacy Policy, 24
+service pages, and `portal/dashboard.html` — a preview of the client portal
+dashboard with sample data.
+
+**Things a static site cannot do:** the enquiry forms open the visitor's email
+app with the message filled in rather than saving to the server, and the Login
+button links to the site's normal `/login` page.
+
+**Design sources:** colours, typeface (Space Grotesk) and logo follow the VisioQ
+Brand Guidelines (August 2026); the portal preview follows the "Dashboard"
+design.
+
 ### Installation
 
 You can install this app using the [bench](https://github.com/frappe/bench) CLI:

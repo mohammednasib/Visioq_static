@@ -63,6 +63,14 @@ app_license = "mit"
 # include app icons in desk
 # app_include_icons = "visioq_new/public/icons.svg"
 
+# Static website
+# --------------
+# The site is plain HTML in visioq_new/public/site (built by site-src/build.mjs),
+# served as-is at /assets/visioq_new/site/. This gives it a short address.
+website_redirects = [
+	{"source": "/visioq-new", "target": "/assets/visioq_new/site/index.html"},
+]
+
 # Home Pages
 # ----------
 

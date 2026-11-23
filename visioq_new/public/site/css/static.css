@@ -1,0 +1,13 @@
+/* Additions for the static build. visioq.css is the design system carried over
+   from the VisioQ web app; this file only covers what that app did in script. */
+
+/* Menus are always in the page; they show when their nav item is open. */
+.vq-nav__item:not(.is-open) > .vq-menu { display: none; }
+
+/* Sticky header would cover the target of in-page links. */
+#page-content, #enquiry, #quote { scroll-margin-top: 120px; }
+
+/* The login control is a link here, not a button. */
+a.vq-btn { text-decoration: none; }
+
+.vq-empty__text + .vq-empty__text { margin-top: 0; }

@@ -1,0 +1,513 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   VisioQ brand theme — from the VisioQ Brand Guidelines (August 2026).
+
+   Loaded after visioq.css. It changes how the site looks, not what it says:
+
+   • Colour     Every page is light: neutral surfaces with deep ink (#11190C)
+                text. VisioQ Green (#CBF200) is used on purpose, as blocks and
+                highlights, never as body text. Only the footer is dark.
+   • Type       Space Grotesk: the lightest weight for headlines and figures
+                (the guideline asks for Extra Light; Google Fonts starts at
+                Light 300, so that is used), Regular for subheadings and body.
+                Verdana is the fallback. Left aligned.
+   • Graphics   A large Q symbol enters from the left edge of each page's
+                opening section, behind the headline and photo.
+   • Logo       Never below 100px wide.
+   • Services   Secondary colours identify the four disciplines.
+
+   To go back to the original dark look, remove the theme.css <link> in
+   site-src/layout.mjs and rebuild.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Tokens ─────────────────────────────────────────────────────────────────
+   visioq.css reads everything through --vq-* variables, so the theme is mostly
+   a new set of values. "--vq-lime" is what that file uses for accent *text*;
+   on light surfaces accent text is ink, and the green itself is --vq-brand. */
+
+:root {
+  --vq-ink: #11190c;
+  --vq-brand: #cbf200;
+  --vq-stone: #787664;
+  --vq-sand: #cac4b7;
+  --vq-paper: #f0efeb;
+
+  /* Secondary palette: one colour per discipline */
+  --vq-security: #006dff;
+  --vq-av: #9a4eff;
+  --vq-elv: #00c42e;
+  --vq-physical: #ff4f50;
+
+  --vq-font: "Space Grotesk", Verdana, sans-serif;
+
+  /* White is the base; the alternate band is a tint of brand sand (#CAC4B7). */
+  --vq-bg: #ffffff;
+  --vq-bg-alt: #efede8;
+  --vq-surface: #ffffff;
+  --vq-surface-map: var(--vq-ink);
+
+  --vq-lime: var(--vq-ink);
+  --vq-white: var(--vq-ink);
+  --vq-text-soft: #3d4236;
+  --vq-text-muted: #66644f;
+  --vq-text-dim: #8d8a7b;
+
+  --vq-line-faint: rgba(17, 25, 12, 0.08);
+  --vq-line: rgba(17, 25, 12, 0.14);
+  --vq-line-strong: rgba(17, 25, 12, 0.2);
+  --vq-lime-wash: rgba(203, 242, 0, 0.3);
+
+  /* Component tokens introduced by this theme */
+  --vq-btn-bg: var(--vq-brand);
+  --vq-btn-bg-hover: var(--vq-lime-hover);
+  --vq-btn-fg: var(--vq-ink);
+  --vq-ghost-bg: transparent;
+  --vq-ghost-bg-hover: rgba(17, 25, 12, 0.06);
+  --vq-ghost-border: rgba(17, 25, 12, 0.28);
+  --vq-chip-bg: var(--vq-brand);
+  --vq-chip-fg: var(--vq-ink);
+  --vq-iconbox-bg: var(--vq-ink);
+  --vq-icon-filter: brightness(0);   /* turns the lime/white line icons dark */
+  --vq-shadow: 0 1px 2px rgba(17, 25, 12, 0.04), 0 14px 36px rgba(17, 25, 12, 0.07);
+  --vq-radius: 20px;
+}
+
+/* The footer is the one dark block; every page above it is light. */
+.vq-footer {
+  --vq-bg: #11190c;
+  --vq-bg-alt: #0d1509;
+  --vq-surface: #161d10;
+  --vq-lime: #cbf200;
+  --vq-white: #ffffff;
+  --vq-text-soft: #cac4b7;
+  --vq-text-muted: #9c998a;
+  --vq-text-dim: #6f6e60;
+  --vq-line-faint: rgba(203, 242, 0, 0.09);
+  --vq-line: rgba(203, 242, 0, 0.13);
+  --vq-line-strong: rgba(203, 242, 0, 0.2);
+  --vq-lime-wash: rgba(203, 242, 0, 0.09);
+  --vq-ghost-bg: rgba(255, 255, 255, 0.08);
+  --vq-ghost-bg-hover: rgba(255, 255, 255, 0.16);
+  --vq-ghost-border: rgba(255, 255, 255, 0.24);
+  --vq-iconbox-bg: rgba(203, 242, 0, 0.09);
+  --vq-icon-filter: none;
+  --vq-shadow: none;
+}
+
+/* Green blocks: ink on VisioQ Green, with the button inverted. */
+.vq-trust,
+.vq-cta {
+  --vq-bg-alt: var(--vq-brand);
+  --vq-text-soft: var(--vq-ink);
+  --vq-text-muted: #2c3a12;
+  --vq-btn-bg: var(--vq-ink);
+  --vq-btn-bg-hover: #26301d;
+  --vq-btn-fg: var(--vq-brand);
+  --vq-chip-bg: var(--vq-ink);
+  --vq-chip-fg: var(--vq-brand);
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+#root { font-size: 15px; }
+
+.vq-heading__title,
+.vq-home-hero__title,
+.vq-page-hero__title,
+.vq-cta__title,
+.vq-listing__title,
+.vq-contact-page__title,
+.vq-about__title,
+.vq-about__credentials-title,
+.vq-form-heading__title,
+.vq-inquiry__title {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.vq-home-hero__title { letter-spacing: -0.04em; line-height: 0.98; }
+.vq-page-hero__title { line-height: 1.04; }
+.vq-heading__title { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.05; }
+.vq-heading__title--sm { font-size: clamp(28px, 2.9vw, 42px); }
+
+.vq-principle__title,
+.vq-solution__title,
+.vq-credential__title,
+.vq-reason__title,
+.vq-media-card__title,
+.vq-note-card__title,
+.vq-about__principle-title,
+.vq-policy__title,
+.vq-policy__lead,
+.vq-empty__title,
+.vq-panel__statement,
+.vq-panel__list,
+.vq-contact-item__value,
+.vq-field__label,
+.vq-map__caption {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Figures are set light and large. */
+.vq-stat__value { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.vq-reason__value { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.vq-svc-trust__stats,
+.vq-project-stats__values { font-weight: 400; letter-spacing: -0.01em; }
+
+/* ── Labels: ink on green chips ───────────────────────────────────────────── */
+
+.vq-eyebrow,
+.vq-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--vq-chip-bg);
+  color: var(--vq-chip-fg);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  align-self: flex-start;
+}
+.vq-eyebrow::before { content: none; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+.vq-btn { border-radius: 999px; font-weight: 500; letter-spacing: 0.005em; }
+
+.vq-btn--primary,
+.vq-btn--primary:hover { color: var(--vq-btn-fg); }
+.vq-btn--primary { background: var(--vq-btn-bg); }
+.vq-btn--primary:hover:not(:disabled) { background: var(--vq-btn-bg-hover); }
+.vq-btn--hero.vq-btn--primary,
+.vq-btn--lg.vq-btn--primary,
+.vq-btn--form { box-shadow: none; }
+
+.vq-btn--ghost,
+.vq-btn--hero.vq-btn--ghost,
+.vq-btn--lg.vq-btn--ghost { background: var(--vq-ghost-bg); border-color: var(--vq-ghost-border); }
+.vq-btn--ghost:hover,
+.vq-btn--hero.vq-btn--ghost:hover,
+.vq-btn--lg.vq-btn--ghost:hover { background: var(--vq-ghost-bg-hover); border-color: var(--vq-white); }
+.vq-btn--lg.vq-btn--ghost,
+.vq-btn--lg.vq-btn--ghost:hover { color: var(--vq-white); }
+
+/* On the green CTA the arrow button is ink with green text. */
+.vq-btn--ghost .vq-btn__icon,
+.vq-text-link img,
+.vq-solution__arrow,
+.vq-media-card__meta img,
+.vq-verified img,
+.vq-nav__chevron,
+.vq-select__chevron,
+.vq-response-note img,
+.vq-promise img,
+.vq-round-btn--ghost img,
+.vq-map img { filter: var(--vq-icon-filter); }
+
+.vq-text-link { padding-bottom: 3px; border-bottom: 2px solid var(--vq-brand); }
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+.vq-header__bar,
+.vq-header--solid .vq-header__bar {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--vq-line-faint);
+  box-shadow: 0 10px 30px rgba(17, 25, 12, 0.1);
+  padding: 0 14px 0 30px;
+}
+.vq-header--solid.is-scrolled .vq-header__bar { box-shadow: 0 10px 30px rgba(17, 25, 12, 0.14); }
+
+/* The logo file is white; the header sits on a light bar. */
+.vq-header .vq-logo img { filter: brightness(0); }
+
+.vq-nav__link { font-size: 14px; }
+.vq-nav__link.is-active::after { left: 0; width: 100%; height: 3px; bottom: 0; background: var(--vq-brand); transform: none; }
+
+.vq-menu,
+.vq-drawer { border-radius: var(--vq-radius); box-shadow: 0 24px 60px rgba(17, 25, 12, 0.16); }
+.vq-menu__title { padding-bottom: 8px; border-bottom: 2px solid var(--vq-brand); letter-spacing: 0.03em; }
+.vq-menu__link.is-active { font-weight: 700; }
+
+.vq-header__toggle { border-radius: 999px; background: var(--vq-paper); border-color: var(--vq-line); }
+
+/* ── Surfaces ─────────────────────────────────────────────────────────────── */
+
+.vq-card,
+.vq-panel,
+.vq-note-card,
+.vq-inquiry,
+.vq-quote-form,
+.vq-policy__section,
+.vq-support__item,
+.vq-empty,
+.vq-map { border-radius: var(--vq-radius); }
+
+.vq-principle,
+.vq-solution,
+.vq-media-card,
+.vq-quote-form,
+.vq-inquiry { box-shadow: var(--vq-shadow); }
+
+.vq-contact-item,
+.vq-reason { border-radius: 16px; }
+
+/* On a white page, white cards need an edge or a tinted fill. */
+.vq-credential,
+.vq-reason,
+.vq-contact-item { border: 1px solid var(--vq-line) !important; }
+.vq-panel,
+.vq-policy__section,
+.vq-policy__section:first-child { background: var(--vq-bg-alt); }
+
+.vq-icon-box { border: 0; border-radius: 14px; background: var(--vq-iconbox-bg); }
+
+.vq-company__media,
+.vq-why__image { border-radius: 28px; filter: none; }
+.vq-about__team { border-radius: var(--vq-radius); }
+
+/* Captions sit on the photo, so they keep green-on-dark. */
+.vq-company__caption { color: var(--vq-brand); }
+
+/* ── Q symbol ─────────────────────────────────────────────────────────────────
+   The thin outline circles from the earlier design are removed. In their place
+   one large Q symbol opens every page: it is centred on the left page edge, so
+   only its right half shows, and it sits behind the headline and the photo.
+   It has one fixed size on every page and fits inside the section, so nothing
+   but the page edge crops it.
+
+   To show the left half on the right edge instead, swap "left: 0" for
+   "right: 0" and "-50%" for "50%" in the rule below. */
+
+.vq-decor { display: none; }
+.vq-map .vq-decor,
+.vq-map img { display: block; }
+
+.vq-home-hero::after,
+.vq-page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 100px;
+  height: 600px;   /* fixed, so the symbol is the same size on every page */
+  left: 0;
+  aspect-ratio: 640 / 563;
+  transform: translateX(-50%);
+  background: url("../img/brand/q-symbol.png") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Controls that sit on top of the green symbol switch to ink so they stay clear. */
+.vq-home-hero,
+.vq-page-hero {
+  --vq-edge: max(var(--vq-gutter), calc((100% - 1440px) / 2 + var(--vq-gutter)));
+  --vq-btn-bg: var(--vq-ink);
+  --vq-btn-bg-hover: #26301d;
+  --vq-btn-fg: #ffffff;
+  --vq-chip-bg: var(--vq-ink);
+  --vq-chip-fg: var(--vq-brand);
+  --vq-ghost-bg: #ffffff;
+  --vq-ghost-bg-hover: #ffffff;
+}
+.vq-home-hero .vq-btn--primary .vq-btn__icon,
+.vq-home-hero .vq-round-btn--lime img { filter: brightness(0) invert(1); }
+
+/* ── Home: hero — same layout as the inner pages: copy on paper, photo framed ─ */
+
+.vq-home-hero {
+  --vq-photo: min(44%, 620px);
+}
+.vq-home-hero__scrim,
+.vq-home-hero__fade { display: none; }
+.vq-home-hero__slide {
+  inset: 132px var(--vq-edge) 72px auto;
+  z-index: 1;
+  width: var(--vq-photo);
+  border-radius: 28px;
+  overflow: hidden;
+}
+.vq-home-hero__content {
+  padding-top: 190px;
+  padding-inline: var(--vq-gutter) calc(var(--vq-photo) + var(--vq-gutter) + 48px);
+}
+.vq-home-hero__title { font-size: clamp(40px, 4.8vw, 72px); }
+.vq-home-hero__label { letter-spacing: 0.06em; font-weight: 700; }
+.vq-badge { background: var(--vq-chip-bg); border-color: var(--vq-chip-bg); color: var(--vq-chip-fg); font-weight: 500; letter-spacing: 0.04em; }
+
+.vq-carousel { left: var(--vq-edge); bottom: 40px; width: min(520px, calc(100% - var(--vq-photo) - 2 * var(--vq-gutter) - 48px)); }
+.vq-round-btn--ghost { background: var(--vq-ghost-bg); border-color: var(--vq-ghost-border); }
+.vq-round-btn--ghost:hover { background: var(--vq-ghost-bg-hover); }
+.vq-round-btn--lime,
+.vq-round-btn--lime:hover { background: var(--vq-btn-bg); }
+.vq-dot { background: rgba(17, 25, 12, 0.25); }
+
+/* ── Home: trust band (green block) ───────────────────────────────────────── */
+
+.vq-trust { border-bottom: 0; }
+.vq-trust .vq-wrap { min-height: 148px; }
+.vq-trust__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.vq-trust__text { font-size: 16px; }
+.vq-trust__divider { height: 72px; background: rgba(17, 25, 12, 0.25); }
+.vq-stat__label { font-size: 13px; }
+
+/* ── Home: solutions — secondary colours name the disciplines ─────────────── */
+
+.vq-solution { border: 0; }
+.vq-solution:hover { transform: translateY(-4px); }
+.vq-solution__media::after { content: none; }
+.vq-solution__heading .vq-icon-box { background: var(--vq-discipline); }
+.vq-solution__heading .vq-icon-box img { filter: brightness(0) invert(1); }
+.vq-solution__body { border-top: 5px solid var(--vq-discipline); }
+.vq-solution:nth-child(1) { --vq-discipline: var(--vq-security); }
+.vq-solution:nth-child(2) { --vq-discipline: var(--vq-av); }
+.vq-solution:nth-child(3) { --vq-discipline: var(--vq-elv); }
+.vq-solution:nth-child(4) { --vq-discipline: var(--vq-physical); }
+.vq-solution__list { font-size: 11px; }
+
+/* ── Home: credentials ────────────────────────────────────────────────────── */
+
+.vq-credential { border: 0; align-items: flex-start; text-align: left; min-height: 0; padding: 28px; }
+.vq-seal { width: 64px; height: 64px; background: var(--vq-brand); border: 0; color: var(--vq-ink); font-weight: 500; }
+.vq-verified { font-size: 10px; font-weight: 500; letter-spacing: 0.04em; }
+
+/* ── Home: why ────────────────────────────────────────────────────────────── */
+
+.vq-why__tag,
+.vq-type-badge { letter-spacing: 0.04em; }
+.vq-why__image::after { content: none; }
+.vq-why__tag { background: var(--vq-brand); border-color: var(--vq-brand); color: var(--vq-ink); font-weight: 500; }
+.vq-reason { border: 0; }
+
+/* ── Home: media ──────────────────────────────────────────────────────────── */
+
+.vq-media-card { border: 0; }
+.vq-media-card:hover { transform: translateY(-4px); }
+.vq-type-badge { font-weight: 500; border: 0; }
+.vq-type-badge--project { background: var(--vq-brand); color: var(--vq-ink); }
+.vq-type-badge--case { background: var(--vq-ink); color: #ffffff; }
+.vq-type-badge--insight { background: #ffffff; color: var(--vq-ink); }
+
+/* ── Forms ────────────────────────────────────────────────────────────────── */
+
+.vq-quote-form,
+.vq-contact-item { border: 0; }
+.vq-input,
+.vq-input--quiet { border-radius: 12px; font-size: 14px; }
+.vq-input:focus { border-color: var(--vq-ink); box-shadow: 0 0 0 3px rgba(203, 242, 0, 0.55); }
+.vq-check input { border-color: var(--vq-ink); }
+.vq-form-status--success { background: var(--vq-lime-wash); border-color: var(--vq-brand); }
+.vq-submit-row__note .vq-footer-link { color: var(--vq-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Inner page hero: copy on paper, photo in a frame ─────────────────────── */
+
+.vq-page-hero {
+  height: auto;
+  min-height: 710px;   /* room for the Q symbol, which must not be cropped at the bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vq-page-hero__scrim { display: none; }
+.vq-page-hero__image {
+  inset: 132px max(var(--vq-gutter), calc((100% - 1440px) / 2 + var(--vq-gutter))) 56px auto;
+  width: min(42%, 580px);
+  height: calc(100% - 188px);
+  object-fit: cover;
+  border-radius: 28px;
+  z-index: 1;
+}
+.vq-page-hero__content {
+  width: 100%;
+  padding: 170px calc(min(42%, 580px) + var(--vq-gutter) + 56px) 72px var(--vq-gutter);
+}
+.vq-page-hero__title { max-width: 720px; font-size: clamp(38px, 4.4vw, 66px); }
+
+/* ── Green call-to-action band ────────────────────────────────────────────── */
+
+.vq-cta .vq-wrap { padding-block: 72px; }
+.vq-cta__title { font-size: clamp(28px, 3vw, 44px); }
+.vq-cta__desc { font-size: 15px; }
+
+/* ── Service pages ────────────────────────────────────────────────────────── */
+
+.vq-svc-trust__stats span + span,
+.vq-project-stats__values span + span { padding-left: 22px; border-left: 1px solid var(--vq-line-strong); }
+.vq-panel--outcome { background: var(--vq-brand); color: var(--vq-ink); }
+.vq-panel--outcome .vq-panel__label,
+.vq-panel--outcome .vq-panel__statement { color: var(--vq-ink); }
+.vq-panel__label,
+.vq-note-card__meta,
+.vq-policy__updated,
+.vq-footer__heading { font-weight: 500; letter-spacing: 0.06em; }
+.vq-panel--outline { background: transparent; }
+.vq-panel__text a { text-decoration: underline; text-decoration-color: var(--vq-brand); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ── About / listings / policy ────────────────────────────────────────────── */
+
+.vq-about__credentials { border-top: 5px solid var(--vq-brand); }
+.vq-about__credentials-list { font-weight: 500; }
+.vq-map { --vq-surface-map: var(--vq-surface); border: 1px solid var(--vq-line-faint); }
+.vq-map img { opacity: 0.35; }
+
+.vq-filter { opacity: 0.55; letter-spacing: 0.05em; }
+.vq-filter.is-active::after { height: 3px; bottom: -4px; background: var(--vq-brand); }
+.vq-note-card { border-color: var(--vq-line-faint); border-top: 5px solid var(--vq-brand); }
+.vq-empty { background: transparent; border: 1px dashed var(--vq-line-strong); }
+.vq-empty__reset { text-decoration-color: var(--vq-brand); text-decoration-thickness: 2px; }
+.vq-policy__text a { text-decoration: underline; text-decoration-color: var(--vq-brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+.vq-footer { --vq-bg-deep: var(--vq-ink); }
+.vq-footer__divider { background: rgba(255, 255, 255, 0.1); }
+.vq-newsletter,
+.vq-social { border-radius: 999px; }
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .vq-header__bar,
+  .vq-header--solid .vq-header__bar { padding: 0 10px 0 22px; }
+
+  /* Stack: copy first, then the photo, then the slider controls. */
+  .vq-home-hero { min-height: 0; padding-bottom: 420px; }
+  /* The stacked layout is tall, so the symbol is sized to the copy block instead. */
+  .vq-home-hero::after,
+  .vq-page-hero::before { top: 92px; height: 528px; }
+  .vq-home-hero__content { min-height: 0; padding: 140px var(--vq-gutter) 40px; }
+  .vq-home-hero__slide { inset: auto var(--vq-gutter) 96px var(--vq-gutter); width: auto; height: 320px; }
+  .vq-carousel { left: var(--vq-gutter); bottom: 28px; width: calc(100% - 2 * var(--vq-gutter)); }
+
+  /* Stack: copy first, then the photo. */
+  .vq-page-hero { min-height: 0; }
+  .vq-page-hero__content { order: 1; padding: 140px var(--vq-gutter) 40px; }
+  .vq-page-hero__image {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: calc(100% - 2 * var(--vq-gutter));
+    height: 320px;
+    margin: 0 var(--vq-gutter) 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root { --vq-radius: 16px; }
+  .vq-home-hero::after,
+  .vq-page-hero::before { top: 80px; height: 456px; }
+
+  /* Brand rule: the logo is never shown below 100px wide. */
+  .vq-logo { width: 100px; height: 51px; }
+
+  .vq-stat__value { font-size: 34px; }
+  .vq-reason__value { font-size: 28px; }
+  .vq-home-hero { padding-bottom: 330px; }
+  .vq-home-hero__content { min-height: 0; padding-top: 116px; }
+  .vq-home-hero__slide { height: 230px; border-radius: 20px; }
+  .vq-page-hero__image { height: 230px; border-radius: 20px; }
+  .vq-page-hero__content { padding-top: 116px; }
+  .vq-svc-trust__stats span + span,
+  .vq-project-stats__values span + span { padding-left: 0; border-left: 0; }
+  .vq-credential { align-items: flex-start; }
+}
