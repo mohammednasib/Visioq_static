@@ -4,7 +4,7 @@
 import { CONTACT, ADDRESS_ONE_LINE, SERVICE_OPTIONS } from "./data/site.mjs";
 import { NEWS, NEWS_FILTERS, PROJECTS, PROJECT_FILTERS, PROJECT_STATS } from "./data/media.mjs";
 import { SERVICE_SHARED as S } from "./data/services.mjs";
-import { address, esc, head } from "./layout.mjs";
+import { address, esc, head, themeToggle } from "./layout.mjs";
 
 const CONTENT_ID = "page-content";
 
@@ -1020,6 +1020,7 @@ export function portal(ctx) {
           <input type="search" placeholder="Search projects, requests, invoices...">
         </label>
         <div class="pt-topbar__right">
+          ${themeToggle("pt-theme-toggle")}
           <button type="button" class="pt-bell" aria-label="3 notifications">${icon("bell", 20)}<span class="pt-bell__count">3</span></button>
           <button type="button" class="pt-account">ABC Company W.L.L. ${icon("chevron", 18)}</button>
         </div>
@@ -1151,6 +1152,8 @@ export function portal(ctx) {
         </aside>
       </div>
     </div>
+
+    <script src="${ctx.asset("js/site.js")}" defer></script>
   </body>
 </html>
 `;

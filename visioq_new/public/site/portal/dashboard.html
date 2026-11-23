@@ -4,6 +4,14 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        var theme = "light";
+        try { theme = localStorage.getItem("vq-theme") || theme; } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+      })();
+    </script>
     <title>Client Portal Preview | VisioQ</title>
     <meta name="description" content="A design preview of the VisioQ client portal dashboard. All figures shown are sample data.">
     <meta name="author" content="VisioQ W.L.L.">
@@ -58,6 +66,10 @@
           <input type="search" placeholder="Search projects, requests, invoices...">
         </label>
         <div class="pt-topbar__right">
+          <button type="button" class="pt-theme-toggle" data-theme-toggle aria-label="Switch to black theme">
+            <svg class="pt-theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg class="pt-theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
           <button type="button" class="pt-bell" aria-label="3 notifications"><svg class="pt-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><span class="pt-bell__count">3</span></button>
           <button type="button" class="pt-account">ABC Company W.L.L. <svg class="pt-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
@@ -340,5 +352,7 @@
         </aside>
       </div>
     </div>
+
+    <script src="../js/site.js" defer></script>
   </body>
 </html>

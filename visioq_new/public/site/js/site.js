@@ -1,5 +1,5 @@
-/* VisioQ static site — behaviour for the header, hero slider, list filters and
-   enquiry forms. Plain JavaScript, no dependencies. */
+/* VisioQ static site — behaviour for the theme button, header, hero slider,
+   list filters and enquiry forms. Plain JavaScript, no dependencies. */
 (function () {
   "use strict";
 
@@ -11,6 +11,27 @@
   function each(root, selector, fn) {
     Array.prototype.forEach.call(root.querySelectorAll(selector), fn);
   }
+
+  // ── White / black theme ───────────────────────────────────────────────────
+  // The <head> of every page applies the saved theme before the page is drawn;
+  // this part handles the button and remembers the choice for the next visit.
+  var root = document.documentElement;
+  var labelTheme = function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    each(document, "[data-theme-toggle]", function (button) {
+      button.setAttribute("aria-label", dark ? "Switch to white theme" : "Switch to black theme");
+      button.setAttribute("title", dark ? "White theme" : "Black theme");
+    });
+  };
+  each(document, "[data-theme-toggle]", function (button) {
+    button.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("vq-theme", next); } catch (e) { /* private mode: lasts for this page only */ }
+      labelTheme();
+    });
+  });
+  labelTheme();
 
   // ── Header: scroll state, dropdown menus, mobile drawer ───────────────────
   var header = document.querySelector("[data-header]");

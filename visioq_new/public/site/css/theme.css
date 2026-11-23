@@ -3,9 +3,11 @@
 
    Loaded after visioq.css. It changes how the site looks, not what it says:
 
-   • Colour     Every page is light: neutral surfaces with deep ink (#11190C)
-                text. VisioQ Green (#CBF200) is used on purpose, as blocks and
-                highlights, never as body text. Only the footer is dark.
+   • Colour     Two themes, chosen with the sun/moon button in the header:
+                White (the default) — neutral surfaces with deep ink (#11190C)
+                text; and Black — deep ink surfaces with white text. VisioQ
+                Green (#CBF200) is used on purpose, as blocks and highlights.
+                The footer is dark in both. See "Black theme" below.
    • Type       Space Grotesk: the lightest weight for headlines and figures
                 (the guideline asks for Extra Light; Google Fonts starts at
                 Light 300, so that is used), Regular for subheadings and body.
@@ -15,7 +17,7 @@
    • Logo       Never below 100px wide.
    • Services   Secondary colours identify the four disciplines.
 
-   To go back to the original dark look, remove the theme.css <link> in
+   To make the black theme the one visitors see first, change DEFAULT_THEME in
    site-src/layout.mjs and rebuild.
    ───────────────────────────────────────────────────────────────────────────── */
 
@@ -69,9 +71,24 @@
   --vq-icon-filter: brightness(0);   /* turns the lime/white line icons dark */
   --vq-shadow: 0 1px 2px rgba(17, 25, 12, 0.04), 0 14px 36px rgba(17, 25, 12, 0.07);
   --vq-radius: 20px;
+
+  /* Values that differ between the white and black themes */
+  --vq-panel-bg: var(--vq-bg-alt);
+  --vq-header-bg: rgba(255, 255, 255, 0.94);
+  --vq-header-shadow: rgba(17, 25, 12, 0.1);
+  --vq-logo-filter: brightness(0);   /* the logo file is white */
+  --vq-toggle-bg: var(--vq-paper);
+  --vq-dot-bg: rgba(17, 25, 12, 0.25);
+  --vq-symbol-opacity: 1;
+
+  color-scheme: light;
 }
 
-/* The footer is the one dark block; every page above it is light. */
+/* ── Black theme ────────────────────────────────────────────────────────────
+   Switched on by data-theme="dark" on <html> (js/site.js sets it from the
+   header button and remembers the choice). The footer uses the same dark
+   values in both themes, so they are written once for both. */
+:root[data-theme="dark"],
 .vq-footer {
   --vq-bg: #11190c;
   --vq-bg-alt: #0d1509;
@@ -91,14 +108,34 @@
   --vq-iconbox-bg: rgba(203, 242, 0, 0.09);
   --vq-icon-filter: none;
   --vq-shadow: none;
+  --vq-panel-bg: var(--vq-surface);
+}
+
+:root[data-theme="dark"] {
+  --vq-bg-deep: #080d06;
+  --vq-header-bg: rgba(17, 25, 12, 0.9);
+  --vq-header-shadow: rgba(0, 0, 0, 0.4);
+  --vq-logo-filter: none;
+  --vq-toggle-bg: rgba(255, 255, 255, 0.06);
+  --vq-dot-bg: rgba(255, 255, 255, 0.25);
+  --vq-symbol-opacity: 0.14;   /* white headlines sit on it, so it is a tint here */
+  color-scheme: dark;
 }
 
 /* Green blocks: ink on VisioQ Green, with the button inverted. */
 .vq-trust,
 .vq-cta {
+  color: var(--vq-ink);
   --vq-bg-alt: var(--vq-brand);
+  --vq-lime: var(--vq-ink);
+  --vq-white: var(--vq-ink);
   --vq-text-soft: var(--vq-ink);
   --vq-text-muted: #2c3a12;
+  --vq-line-strong: rgba(17, 25, 12, 0.2);
+  --vq-ghost-bg: transparent;
+  --vq-ghost-bg-hover: rgba(17, 25, 12, 0.06);
+  --vq-ghost-border: rgba(17, 25, 12, 0.28);
+  --vq-icon-filter: brightness(0);
   --vq-btn-bg: var(--vq-ink);
   --vq-btn-bg-hover: #26301d;
   --vq-btn-fg: var(--vq-brand);
@@ -212,15 +249,15 @@
 .vq-header__bar,
 .vq-header--solid .vq-header__bar {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--vq-header-bg);
   border: 1px solid var(--vq-line-faint);
-  box-shadow: 0 10px 30px rgba(17, 25, 12, 0.1);
+  box-shadow: 0 10px 30px var(--vq-header-shadow);
   padding: 0 14px 0 30px;
 }
-.vq-header--solid.is-scrolled .vq-header__bar { box-shadow: 0 10px 30px rgba(17, 25, 12, 0.14); }
+.vq-header--solid.is-scrolled .vq-header__bar { box-shadow: 0 10px 30px var(--vq-header-shadow); }
 
-/* The logo file is white; the header sits on a light bar. */
-.vq-header .vq-logo img { filter: brightness(0); }
+/* The logo file is white; on the white theme's light bar it is turned to ink. */
+.vq-header .vq-logo img { filter: var(--vq-logo-filter); }
 
 .vq-nav__link { font-size: 14px; }
 .vq-nav__link.is-active::after { left: 0; width: 100%; height: 3px; bottom: 0; background: var(--vq-brand); transform: none; }
@@ -230,7 +267,29 @@
 .vq-menu__title { padding-bottom: 8px; border-bottom: 2px solid var(--vq-brand); letter-spacing: 0.03em; }
 .vq-menu__link.is-active { font-weight: 700; }
 
-.vq-header__toggle { border-radius: 999px; background: var(--vq-paper); border-color: var(--vq-line); }
+.vq-header__toggle,
+.vq-theme-toggle { border-radius: 999px; background: var(--vq-toggle-bg); border: 1px solid var(--vq-line); }
+
+/* Right-hand end of the bar: theme button, Login, and the menu button on phones. */
+.vq-header__end { display: flex; align-items: center; gap: 10px; }
+
+/* Theme button: shows the moon on the white theme and the sun on the black one. */
+.vq-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--vq-white);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.vq-theme-toggle:hover { border-color: var(--vq-white); }
+.vq-theme-toggle__sun,
+[data-theme="dark"] .vq-theme-toggle__moon { display: none; }
+[data-theme="dark"] .vq-theme-toggle__sun { display: block; }
 
 /* ── Surfaces ─────────────────────────────────────────────────────────────── */
 
@@ -259,7 +318,7 @@
 .vq-contact-item { border: 1px solid var(--vq-line) !important; }
 .vq-panel,
 .vq-policy__section,
-.vq-policy__section:first-child { background: var(--vq-bg-alt); }
+.vq-policy__section:first-child { background: var(--vq-panel-bg); }
 
 .vq-icon-box { border: 0; border-radius: 14px; background: var(--vq-iconbox-bg); }
 
@@ -295,6 +354,7 @@
   aspect-ratio: 640 / 563;
   transform: translateX(-50%);
   background: url("../img/brand/q-symbol.png") center / contain no-repeat;
+  opacity: var(--vq-symbol-opacity);
   pointer-events: none;
 }
 
@@ -309,9 +369,22 @@
   --vq-chip-fg: var(--vq-brand);
   --vq-ghost-bg: #ffffff;
   --vq-ghost-bg-hover: #ffffff;
+  --vq-btn-icon-filter: brightness(0) invert(1);
+}
+/* On the black theme the symbol is only a tint, so the usual green controls return. */
+[data-theme="dark"] .vq-home-hero,
+[data-theme="dark"] .vq-page-hero {
+  --vq-btn-bg: var(--vq-brand);
+  --vq-btn-bg-hover: var(--vq-lime-hover);
+  --vq-btn-fg: var(--vq-ink);
+  --vq-chip-bg: var(--vq-brand);
+  --vq-chip-fg: var(--vq-ink);
+  --vq-ghost-bg: rgba(255, 255, 255, 0.08);
+  --vq-ghost-bg-hover: rgba(255, 255, 255, 0.16);
+  --vq-btn-icon-filter: none;
 }
 .vq-home-hero .vq-btn--primary .vq-btn__icon,
-.vq-home-hero .vq-round-btn--lime img { filter: brightness(0) invert(1); }
+.vq-home-hero .vq-round-btn--lime img { filter: var(--vq-btn-icon-filter); }
 
 /* ── Home: hero — same layout as the inner pages: copy on paper, photo framed ─ */
 
@@ -340,7 +413,7 @@
 .vq-round-btn--ghost:hover { background: var(--vq-ghost-bg-hover); }
 .vq-round-btn--lime,
 .vq-round-btn--lime:hover { background: var(--vq-btn-bg); }
-.vq-dot { background: rgba(17, 25, 12, 0.25); }
+.vq-dot { background: var(--vq-dot-bg); }
 
 /* ── Home: trust band (green block) ───────────────────────────────────────── */
 
@@ -394,10 +467,10 @@
 .vq-contact-item { border: 0; }
 .vq-input,
 .vq-input--quiet { border-radius: 12px; font-size: 14px; }
-.vq-input:focus { border-color: var(--vq-ink); box-shadow: 0 0 0 3px rgba(203, 242, 0, 0.55); }
-.vq-check input { border-color: var(--vq-ink); }
+.vq-input:focus { border-color: var(--vq-white); box-shadow: 0 0 0 3px rgba(203, 242, 0, 0.55); }
+.vq-check input { border-color: var(--vq-white); }
 .vq-form-status--success { background: var(--vq-lime-wash); border-color: var(--vq-brand); }
-.vq-submit-row__note .vq-footer-link { color: var(--vq-ink); text-decoration: underline; text-underline-offset: 3px; }
+.vq-submit-row__note .vq-footer-link { color: var(--vq-white); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Inner page hero: copy on paper, photo in a frame ─────────────────────── */
 
@@ -460,6 +533,7 @@
 /* ── Footer ───────────────────────────────────────────────────────────────── */
 
 .vq-footer { --vq-bg-deep: var(--vq-ink); }
+[data-theme="dark"] .vq-footer { --vq-bg-deep: #080d06; border-top: 1px solid var(--vq-line-faint); }
 .vq-footer__divider { background: rgba(255, 255, 255, 0.1); }
 .vq-newsletter,
 .vq-social { border-radius: 999px; }

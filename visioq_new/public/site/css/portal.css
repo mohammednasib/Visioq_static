@@ -17,9 +17,32 @@
   --pt-track: #efefec;
   --pt-text: #1c2118;
   --pt-muted: #6b6a5c;
+  --pt-card: #ffffff;
+  --pt-note: #f4f3ee;
+  --pt-field-line: #55544a;
+  --pt-placeholder: #b9b6aa;
+  --pt-link: var(--pt-blue);   /* blue used as text */
+  --pt-edge: transparent;      /* outline for ink blocks, needed on the black theme */
+  color-scheme: light;
 
   --pt-sidebar: 208px;
   --pt-font: "Space Grotesk", Verdana, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Black theme: same switch as the website (data-theme="dark" on <html>). */
+:root[data-theme="dark"] {
+  --pt-page: #0d1509;
+  --pt-line: #2a3323;
+  --pt-track: #232b1c;
+  --pt-text: #f1efe9;
+  --pt-muted: #9c998a;
+  --pt-card: #161d10;
+  --pt-note: #161d10;
+  --pt-field-line: #55544a;
+  --pt-placeholder: #6f6e60;
+  --pt-link: #5aa2ff;
+  --pt-edge: #2a3323;
+  color-scheme: dark;
 }
 
 .pt-body {
@@ -37,7 +60,7 @@
 :where(.pt-body) a { color: inherit; text-decoration: none; }
 :where(.pt-body) :where(button, input) { font: inherit; color: inherit; }
 :where(.pt-body) img { display: block; }
-.pt-body :focus-visible { outline: 2px solid var(--pt-blue); outline-offset: 2px; }
+.pt-body :focus-visible { outline: 2px solid var(--pt-link); outline-offset: 2px; }
 
 .pt-sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -52,6 +75,8 @@
 .pt-tone-green { --tone: var(--pt-green); }
 .pt-tone-purple { --tone: var(--pt-purple); }
 .pt-tone-pink { --tone: var(--pt-pink); }
+[data-theme="dark"] .pt-tone-blue { --tone: #5aa2ff; }
+[data-theme="dark"] .pt-tone-purple { --tone: #b98aff; }
 
 .pt-body .pt-text-red { color: #e23a3b; }
 .pt-body .pt-text-pink { color: #d94fcc; }
@@ -74,6 +99,7 @@
   flex-direction: column;
   padding: 24px 12px 20px;
   background: var(--pt-ink);
+  border-right: 1px solid var(--pt-edge);
   color: #fff;
   overflow-y: auto;
 }
@@ -119,11 +145,11 @@
 
 .pt-preview-note {
   padding: 8px 34px;
-  background: #f4f3ee;
+  background: var(--pt-note);
   color: var(--pt-muted);
   font-size: 12.5px;
 }
-.pt-preview-note a { margin-left: 8px; color: var(--pt-blue); text-decoration: underline; text-underline-offset: 2px; }
+.pt-preview-note a { margin-left: 8px; color: var(--pt-link); text-decoration: underline; text-underline-offset: 2px; }
 
 .pt-topbar {
   display: flex;
@@ -140,17 +166,21 @@
   gap: 12px;
   width: min(406px, 100%);
   padding: 8px 18px;
-  border: 1px solid #55544a;
+  border: 1px solid var(--pt-field-line);
   border-radius: 999px;
   color: var(--pt-muted);
 }
 .pt-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 12.5px; }
-.pt-search input::placeholder { color: #b9b6aa; }
+.pt-search input::placeholder { color: var(--pt-placeholder); }
 .pt-search:focus-within { border-color: var(--pt-blue); box-shadow: 0 0 0 2px rgba(0, 109, 255, 0.18); }
 
 .pt-topbar__right { display: flex; align-items: center; gap: 26px; }
-.pt-bell, .pt-account { display: inline-flex; align-items: center; gap: 8px; padding: 4px; border: 0; background: none; cursor: pointer; }
+.pt-bell, .pt-account, .pt-theme-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 4px; border: 0; background: none; cursor: pointer; }
 .pt-bell { position: relative; }
+/* Theme button: moon on the white theme, sun on the black one. */
+.pt-theme-toggle__sun,
+[data-theme="dark"] .pt-theme-toggle__moon { display: none; }
+[data-theme="dark"] .pt-theme-toggle__sun { display: block; }
 .pt-bell__count {
   position: absolute; top: -4px; right: -4px;
   display: grid; place-items: center;
@@ -169,9 +199,9 @@
 
 .pt-primary, .pt-aside { display: grid; gap: 16px; min-width: 0; }
 
-.pt-card { background: #fff; border: 1px solid var(--pt-line); border-radius: 10px; }
+.pt-card { background: var(--pt-card); border: 1px solid var(--pt-line); border-radius: 10px; }
 
-.pt-view-all { color: var(--pt-blue); font-size: 11px; white-space: nowrap; }
+.pt-view-all { color: var(--pt-link); font-size: 11px; white-space: nowrap; }
 .pt-view-all:hover { text-decoration: underline; }
 
 /* Greeting */
@@ -186,7 +216,7 @@
 .pt-bubble {
   display: grid; place-items: center;
   width: 50px; height: 50px; border-radius: 50%;
-  background: color-mix(in srgb, var(--tone) 14%, #fff);
+  background: color-mix(in srgb, var(--tone) 14%, var(--pt-card));
   color: var(--tone);
 }
 .pt-bubble--sm { width: 28px; height: 28px; flex: none; }
@@ -209,7 +239,7 @@
 .pt-project__top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px; align-items: start; }
 .pt-project__name { font-size: 12.5px; }
 .pt-project__type { margin-top: 6px; color: var(--pt-muted); font-size: 11.5px; }
-.pt-project__pct { color: var(--pt-blue); font-size: 21px; font-weight: 300; line-height: 1.2; }
+.pt-project__pct { color: var(--pt-link); font-size: 21px; font-weight: 300; line-height: 1.2; }
 .pt-project__state { font-size: 10.5px; text-align: right; white-space: nowrap; }
 .pt-project__due { margin-top: 8px; color: var(--pt-muted); }
 .pt-progress { height: 5px; margin-top: 16px; border-radius: 999px; background: var(--pt-track); overflow: hidden; }
@@ -232,7 +262,7 @@
 .pt-quick__icon {
   display: grid; place-items: center;
   width: 42px; height: 40px; border-radius: 5px;
-  background: color-mix(in srgb, var(--tone) 12%, #fff);
+  background: color-mix(in srgb, var(--tone) 12%, var(--pt-card));
   color: var(--tone);
 }
 
@@ -246,6 +276,7 @@
   padding: 22px 20px;
   border-radius: 10px;
   background: var(--pt-ink);
+  border: 1px solid var(--pt-edge);
   color: #fff;
   overflow: hidden;
 }
@@ -288,6 +319,12 @@
 .pt-pill { padding: 2px 9px; border-radius: 999px; font-size: 8px; letter-spacing: 0.03em; text-transform: uppercase; }
 .pt-pill-red { background: #ffe8e8; color: #e23a3b; }
 .pt-pill-pink { background: #ffe9fd; color: #d94fcc; }
+[data-theme="dark"] .pt-pill-red { background: rgba(255, 79, 80, 0.16); color: #ff7b7c; }
+[data-theme="dark"] .pt-pill-pink { background: rgba(255, 118, 242, 0.16); color: #ff8ff4; }
+[data-theme="dark"] .pt-body .pt-text-red { color: #ff7b7c; }
+[data-theme="dark"] .pt-body .pt-text-pink { color: #ff8ff4; }
+[data-theme="dark"] .pt-body .pt-text-purple { color: #b98aff; }
+[data-theme="dark"] .pt-body .pt-text-green { color: #2fd457; }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
