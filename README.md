@@ -32,10 +32,8 @@ Do not edit the `.html` files by hand — the next build overwrites them. Styles
 service pages, and `portal/dashboard.html` — a preview of the client portal
 dashboard with sample data.
 
-**Themes:** every page has a white theme and a black theme. The sun/moon button
-in the header switches between them and the browser remembers the choice.
-First-time visitors get the white theme; to change that, set `DEFAULT_THEME` in
-`site-src/layout.mjs` and rebuild. The colours of both themes are at the top of
+**Theme:** the site is black-theme only; every page switches it on in its
+`<head>` and there is no theme button. The colours are at the top of
 `css/theme.css` (website) and `css/portal.css` (portal preview).
 
 **Things a static site cannot do:** the enquiry forms open the visitor's email

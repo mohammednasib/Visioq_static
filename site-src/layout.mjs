@@ -7,18 +7,9 @@ import {
 // Where the "Login" button goes. On a Frappe site this is the normal login page.
 export const LOGIN_URL = "/login";
 
-// The theme a first-time visitor sees: "light" (white) or "dark" (black).
-// After that the site remembers whichever one they pick with the header button.
-export const DEFAULT_THEME = "light";
-
-// Runs in <head> before the page is drawn, so the saved theme never flashes.
-const themeScript = `<script>
-      (function () {
-        var theme = "${DEFAULT_THEME}";
-        try { theme = localStorage.getItem("vq-theme") || theme; } catch (e) {}
-        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
-      })();
-    </script>`;
+// The site is black-theme only: every page switches it on in <head>, and there
+// is no theme button. (themeToggle below is kept but no longer used.)
+const themeScript = `<script>document.documentElement.setAttribute("data-theme", "dark");</script>`;
 
 const themeIcons = (cls) => `<svg class="${cls}__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
             <svg class="${cls}__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
@@ -32,7 +23,7 @@ export const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export const address = (withCity = true) =>
-  (withCity ? [...CONTACT.addressLines, CONTACT.city] : CONTACT.addressLines).map(esc).join("<br>");
+  `${(withCity ? [...CONTACT.addressLines, CONTACT.city] : CONTACT.addressLines).map(esc).join(",<br>")}.`;
 
 const isActive = (route, item) =>
   item.path === "/" ? route === "/" : route.startsWith(item.path || item.match);
@@ -127,8 +118,6 @@ function header(ctx) {
           </nav>
 
           <div class="vq-header__end">
-          ${themeToggle("vq-theme-toggle")}
-
           ${loginButton(ctx, "vq-header__actions--desktop")}
 
           <button type="button" class="vq-header__toggle" aria-label="Open menu" aria-expanded="false" data-drawer-toggle>
@@ -242,7 +231,7 @@ function compactFooter(ctx) {
             </p>
           </nav>
           <div class="vq-footer__compact-contact">
-            <p>${esc(ADDRESS_ONE_LINE)}</p>
+            <p>${esc(ADDRESS_ONE_LINE)}.</p>
             <p class="vq-dot-list">
               <a href="${CONTACT.phoneHref}">${CONTACT.phone}</a>
               <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>
@@ -265,7 +254,7 @@ function compactFooter(ctx) {
 export function head(ctx, { title, description }, extraCss = []) {
   return `<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
     ${themeScript}
     <title>${esc(title)} | VisioQ</title>
     <meta name="description" content="${esc(description)}">

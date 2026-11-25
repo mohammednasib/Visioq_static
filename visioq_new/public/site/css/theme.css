@@ -118,7 +118,7 @@
   --vq-logo-filter: none;
   --vq-toggle-bg: rgba(255, 255, 255, 0.06);
   --vq-dot-bg: rgba(255, 255, 255, 0.25);
-  --vq-symbol-opacity: 0.14;   /* white headlines sit on it, so it is a tint here */
+  --vq-symbol-opacity: 0.32;   /* white headlines sit on it, so it is a tint here */
   color-scheme: dark;
 }
 
@@ -347,7 +347,7 @@
 .vq-page-hero::before {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: 1;      /* layer order: photo, then this symbol, then the copy */
   top: 100px;
   height: 600px;   /* fixed, so the symbol is the same size on every page */
   left: 0;
@@ -386,29 +386,12 @@
 .vq-home-hero .vq-btn--primary .vq-btn__icon,
 .vq-home-hero .vq-round-btn--lime img { filter: var(--vq-btn-icon-filter); }
 
-/* ── Home: hero — same layout as the inner pages: copy on paper, photo framed ─ */
+/* ── Home: hero — photo fills the section, Q symbol over it, copy on top ─── */
 
-.vq-home-hero {
-  --vq-photo: min(44%, 620px);
-}
-.vq-home-hero__scrim,
-.vq-home-hero__fade { display: none; }
-.vq-home-hero__slide {
-  inset: 132px var(--vq-edge) 72px auto;
-  z-index: 1;
-  width: var(--vq-photo);
-  border-radius: 28px;
-  overflow: hidden;
-}
-.vq-home-hero__content {
-  padding-top: 190px;
-  padding-inline: var(--vq-gutter) calc(var(--vq-photo) + var(--vq-gutter) + 48px);
-}
-.vq-home-hero__title { font-size: clamp(40px, 4.8vw, 72px); }
+.vq-home-hero__slide { z-index: 0; }
 .vq-home-hero__label { letter-spacing: 0.06em; font-weight: 700; }
 .vq-badge { background: var(--vq-chip-bg); border-color: var(--vq-chip-bg); color: var(--vq-chip-fg); font-weight: 500; letter-spacing: 0.04em; }
 
-.vq-carousel { left: var(--vq-edge); bottom: 40px; width: min(520px, calc(100% - var(--vq-photo) - 2 * var(--vq-gutter) - 48px)); }
 .vq-round-btn--ghost { background: var(--vq-ghost-bg); border-color: var(--vq-ghost-border); }
 .vq-round-btn--ghost:hover { background: var(--vq-ghost-bg-hover); }
 .vq-round-btn--lime,
@@ -431,7 +414,6 @@
 .vq-solution__media::after { content: none; }
 .vq-solution__heading .vq-icon-box { background: var(--vq-discipline); }
 .vq-solution__heading .vq-icon-box img { filter: brightness(0) invert(1); }
-.vq-solution__body { border-top: 5px solid var(--vq-discipline); }
 .vq-solution:nth-child(1) { --vq-discipline: var(--vq-security); }
 .vq-solution:nth-child(2) { --vq-discipline: var(--vq-av); }
 .vq-solution:nth-child(3) { --vq-discipline: var(--vq-elv); }
@@ -472,7 +454,7 @@
 .vq-form-status--success { background: var(--vq-lime-wash); border-color: var(--vq-brand); }
 .vq-submit-row__note .vq-footer-link { color: var(--vq-white); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ── Inner page hero: copy on paper, photo in a frame ─────────────────────── */
+/* ── Inner page hero: photo fills the section, Q symbol over it, copy on top ─ */
 
 .vq-page-hero {
   height: auto;
@@ -481,20 +463,9 @@
   flex-direction: column;
   justify-content: center;
 }
-.vq-page-hero__scrim { display: none; }
-.vq-page-hero__image {
-  inset: 132px max(var(--vq-gutter), calc((100% - 1440px) / 2 + var(--vq-gutter))) 56px auto;
-  width: min(42%, 580px);
-  height: calc(100% - 188px);
-  object-fit: cover;
-  border-radius: 28px;
-  z-index: 1;
-}
-.vq-page-hero__content {
-  width: 100%;
-  padding: 170px calc(min(42%, 580px) + var(--vq-gutter) + 56px) 72px var(--vq-gutter);
-}
-.vq-page-hero__title { max-width: 720px; font-size: clamp(38px, 4.4vw, 66px); }
+.vq-page-hero__image,
+.vq-page-hero__scrim { z-index: 0; }
+.vq-page-hero__content { width: 100%; }
 
 /* ── Green call-to-action band ────────────────────────────────────────────── */
 
@@ -522,6 +493,11 @@
 .vq-about__credentials-list { font-weight: 500; }
 .vq-map { --vq-surface-map: var(--vq-surface); border: 1px solid var(--vq-line-faint); }
 .vq-map img { opacity: 0.35; }
+/* Contact page: the card holds a live map with a link to open it underneath. */
+.vq-map--embed { height: auto; padding: 0; overflow: hidden; }
+.vq-map__frame { display: block; width: 100%; height: 300px; border: 0; }
+.vq-map--embed .vq-map__caption { display: block; padding: 14px 20px; text-decoration: none; }
+.vq-map--embed .vq-map__caption:hover { color: var(--vq-lime); }
 
 .vq-filter { opacity: 0.55; letter-spacing: 0.05em; }
 .vq-filter.is-active::after { height: 3px; bottom: -4px; background: var(--vq-brand); }
@@ -544,43 +520,22 @@
   .vq-header__bar,
   .vq-header--solid .vq-header__bar { padding: 0 10px 0 22px; }
 
-  /* Stack: copy first, then the photo, then the slider controls. */
-  .vq-home-hero { min-height: 0; padding-bottom: 420px; }
-  /* The stacked layout is tall, so the symbol is sized to the copy block instead. */
   .vq-home-hero::after,
   .vq-page-hero::before { top: 92px; height: 528px; }
-  .vq-home-hero__content { min-height: 0; padding: 140px var(--vq-gutter) 40px; }
-  .vq-home-hero__slide { inset: auto var(--vq-gutter) 96px var(--vq-gutter); width: auto; height: 320px; }
-  .vq-carousel { left: var(--vq-gutter); bottom: 28px; width: calc(100% - 2 * var(--vq-gutter)); }
-
-  /* Stack: copy first, then the photo. */
-  .vq-page-hero { min-height: 0; }
-  .vq-page-hero__content { order: 1; padding: 140px var(--vq-gutter) 40px; }
-  .vq-page-hero__image {
-    position: relative;
-    inset: auto;
-    order: 2;
-    width: calc(100% - 2 * var(--vq-gutter));
-    height: 320px;
-    margin: 0 var(--vq-gutter) 56px;
-  }
+  .vq-page-hero { min-height: 620px; }
 }
 
 @media (max-width: 640px) {
   :root { --vq-radius: 16px; }
   .vq-home-hero::after,
   .vq-page-hero::before { top: 80px; height: 456px; }
+  .vq-page-hero { min-height: 520px; }
 
   /* Brand rule: the logo is never shown below 100px wide. */
   .vq-logo { width: 100px; height: 51px; }
 
   .vq-stat__value { font-size: 34px; }
   .vq-reason__value { font-size: 28px; }
-  .vq-home-hero { padding-bottom: 330px; }
-  .vq-home-hero__content { min-height: 0; padding-top: 116px; }
-  .vq-home-hero__slide { height: 230px; border-radius: 20px; }
-  .vq-page-hero__image { height: 230px; border-radius: 20px; }
-  .vq-page-hero__content { padding-top: 116px; }
   .vq-svc-trust__stats span + span,
   .vq-project-stats__values span + span { padding-left: 0; border-left: 0; }
   .vq-credential { align-items: flex-start; }

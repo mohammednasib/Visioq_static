@@ -756,9 +756,10 @@ export function contact(ctx) {
               <p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p>
               <p>${CONTACT.hours}</p>
             </div>
-            <div class="vq-map">
-              <img src="${ctx.img("decor/coverage.svg")}" alt="" width="140" height="140" aria-hidden="true">
-              <p class="vq-map__caption">VisioQ · Doha, Qatar</p>
+            <div class="vq-map vq-map--embed">
+              <iframe class="vq-map__frame" title="Map showing the VisioQ office in Doha" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=${CONTACT.mapPin}&amp;z=17&amp;output=embed"></iframe>
+              <a class="vq-map__caption" href="${CONTACT.mapLink}" target="_blank" rel="noopener">VisioQ · Doha, Qatar — open in Google Maps</a>
             </div>
           </div>
 
@@ -1020,7 +1021,6 @@ export function portal(ctx) {
           <input type="search" placeholder="Search projects, requests, invoices...">
         </label>
         <div class="pt-topbar__right">
-          ${themeToggle("pt-theme-toggle")}
           <button type="button" class="pt-bell" aria-label="3 notifications">${icon("bell", 20)}<span class="pt-bell__count">3</span></button>
           <button type="button" class="pt-account">ABC Company W.L.L. ${icon("chevron", 18)}</button>
         </div>

@@ -4,9 +4,13 @@
 
 export const CONTACT = {
   company: "VisioQ W.L.L.",
-  // Office address, one entry per printed line.
-  addressLines: ["Zone No.25 – Al-Muntazah", "Buzwair", "Rawdat Al-Khail Street (330)", "2nd Floor"],
-  city: "Doha, State of Qatar",
+  // Office address, one entry per printed line (the pages add the commas and full stop).
+  addressLines: ["Buzwair Building 53, 2nd Floor", "Street 330, Rawdat Al Khail"],
+  city: "Zone 25, Al Mansoura, Doha, Qatar",
+  // Contact page map: the pin position (latitude,longitude of the VisioQ listing
+  // on Google Maps) and the link the caption under the map opens.
+  mapPin: "25.2719307,51.527441",
+  mapLink: "https://maps.app.goo.gl/qJVUmDUeQiTY91odA",
   phone: "+974 4498 0715",
   phoneHref: "tel:+97444980715",
   email: "info@visioq.qa",
