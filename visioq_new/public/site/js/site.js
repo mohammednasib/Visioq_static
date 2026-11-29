@@ -120,6 +120,23 @@
       timer = setTimeout(function () { go(index + 1); }, SLIDE_INTERVAL);
     };
 
+    // Slides may hold a background video: only the one on show plays. Visitors
+    // who ask for reduced motion keep the still image (the video's poster).
+    var playVideos = function () {
+      Array.prototype.forEach.call(slides, function (slide, i) {
+        var video = slide.querySelector("[data-slide-video]");
+        if (!video) return;
+        if (i === index && !reduceMotion) {
+          var started = video.play();
+          if (started && started.catch) started.catch(function () { /* autoplay blocked: poster stays */ });
+        } else {
+          video.pause();
+          // Start loading the next slide's video now, so it is ready for its turn.
+          if (i === (index + 1) % count && !reduceMotion && video.preload === "none") video.preload = "auto";
+        }
+      });
+    };
+
     var go = function (next) {
       index = (next + count) % count;
       var data = slides[index].dataset;
@@ -128,6 +145,7 @@
         slide.classList.toggle("is-active", i === index);
         slide.setAttribute("aria-hidden", String(i !== index));
       });
+      playVideos();
       Array.prototype.forEach.call(dots, function (dot, i) {
         dot.classList.toggle("is-active", i === index);
         dot.setAttribute("aria-current", String(i === index));
@@ -161,6 +179,7 @@
     carousel.addEventListener("focusin", pause(true));
     carousel.addEventListener("focusout", pause(false));
 
+    playVideos();
     schedule();
   }
 

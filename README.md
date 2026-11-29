@@ -36,6 +36,14 @@ dashboard with sample data.
 `<head>` and there is no theme button. The colours are at the top of
 `css/theme.css` (website) and `css/portal.css` (portal preview).
 
+**Hero motion:** each home-page slide's image drifts and zooms slowly (the
+"Living stills" rules in `css/theme.css`). Optionally, a slide plays a
+background video instead when its file
+is in `visioq_new/public/site/video/`: `hero-security.mp4`, `hero-av.mp4`,
+`hero-elv.mp4`, `hero-physical.mp4` (names are set in `SLIDES` in
+`site-src/pages.mjs`). Add or remove a file and rebuild; a slide without a
+video shows its image. Use muted MP4 (H.264), 1080p, ideally under 10 MB.
+
 **Things a static site cannot do:** the enquiry forms open the visitor's email
 app with the message filled in rather than saving to the server, and the Login
 button links to the site's normal `/login` page.

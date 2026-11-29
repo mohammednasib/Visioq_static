@@ -4,7 +4,22 @@
 import { CONTACT, ADDRESS_ONE_LINE, SERVICE_OPTIONS } from "./data/site.mjs";
 import { NEWS, NEWS_FILTERS, PROJECTS, PROJECT_FILTERS, PROJECT_STATS } from "./data/media.mjs";
 import { SERVICE_SHARED as S } from "./data/services.mjs";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { address, esc, head, themeToggle } from "./layout.mjs";
+
+// Hero videos live in visioq_new/public/site/video/. A slide plays its video
+// only when that file is there; otherwise it shows its image as before.
+const VIDEO_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "visioq_new", "public", "site", "video");
+const hasVideo = (file) => Boolean(file) && existsSync(join(VIDEO_DIR, file));
+// A video may have a still next to it with the same name (hero-av.mp4 ->
+// hero-av.jpg): its opening frame. The slide then shows that still while the
+// video loads, so the picture does not jump when playback starts.
+const videoStill = (ctx, s) => {
+  const still = hasVideo(s.video) ? s.video.replace(/\.mp4$/, ".jpg") : "";
+  return still && existsSync(join(VIDEO_DIR, still)) ? ctx.asset(`video/${still}`) : ctx.img(s.image);
+};
 
 const CONTENT_ID = "page-content";
 
@@ -76,6 +91,7 @@ const SLIDES = [
     title: "Protecting What Matters Most",
     description: "Advanced surveillance systems designed to protect your people, property, and operations across Qatar.",
     image: "home/hero.jpg",
+    video: "hero-security.mp4",
     to: "/services/security",
   },
   {
@@ -84,6 +100,7 @@ const SLIDES = [
     title: "Rooms That Help Teams Connect",
     description: "Purpose-built AV environments that help teams communicate clearly—from one meeting room to an entire venue.",
     image: "services/av.jpg",
+    video: "hero-av.mp4",
     to: "/services/av",
   },
   {
@@ -92,6 +109,7 @@ const SLIDES = [
     title: "Infrastructure Built to Perform",
     description: "Coordinated low-voltage infrastructure for connectivity, communications, operations, and future growth.",
     image: "services/elv.jpg",
+    video: "hero-elv.mp4",
     to: "/services/elv",
   },
   {
@@ -100,6 +118,7 @@ const SLIDES = [
     title: "Control Every Point of Entry",
     description: "Robust vehicle and pedestrian security balancing protection, throughput, and architectural intent.",
     image: "services/physical.jpg",
+    video: "hero-physical.mp4",
     to: "/services/physical",
   },
 ];
@@ -154,7 +173,10 @@ function homeHero(ctx) {
         ${SLIDES.map((s, i) => `<div class="vq-home-hero__slide${i === 0 ? " is-active" : ""}" aria-hidden="${i !== 0}"
           data-discipline="${esc(s.discipline)}" data-label="${esc(s.label)}" data-title="${esc(s.title)}"
           data-description="${esc(s.description)}" data-href="${ctx.link(s.to)}">
-          <img src="${ctx.img(s.image)}" alt=""${i === 0 ? "" : ' loading="lazy"'}>
+          <img src="${videoStill(ctx, s)}" alt=""${i === 0 ? "" : ' loading="lazy"'}>${hasVideo(s.video) ? `
+          <video muted loop playsinline preload="${i === 0 ? "auto" : "none"}" poster="${videoStill(ctx, s)}" aria-hidden="true" data-slide-video>
+            <source src="${ctx.asset(`video/${s.video}`)}" type="video/mp4">
+          </video>` : ""}
         </div>`).join("\n        ")}
         <div class="vq-home-hero__scrim"></div>
         <div class="vq-home-hero__fade"></div>

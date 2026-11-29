@@ -389,6 +389,40 @@
 /* ── Home: hero — photo fills the section, Q symbol over it, copy on top ─── */
 
 .vq-home-hero__slide { z-index: 0; }
+/* Living stills: each slide's picture drifts and zooms very slowly, and a soft
+   glow breathes over the lit side, so the hero moves like slow footage. Each
+   slide travels a different way. Switched off for reduced-motion visitors. */
+.vq-home-hero__slide { overflow: hidden; }
+.vq-home-hero__slide img {
+  transform-origin: 70% 45%;
+  animation: vq-drift-in 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.vq-home-hero__slide:nth-of-type(2) img { transform-origin: 40% 55%; animation-name: vq-drift-left; animation-duration: 24s; }
+.vq-home-hero__slide:nth-of-type(3) img { transform-origin: 60% 40%; animation-name: vq-drift-out; animation-duration: 22s; }
+.vq-home-hero__slide:nth-of-type(4) img { transform-origin: 50% 50%; animation-name: vq-drift-right; animation-duration: 24s; }
+.vq-home-hero__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 50% at 78% 38%, rgba(203, 242, 0, 0.10), transparent 70%),
+    radial-gradient(30% 40% at 60% 70%, rgba(120, 200, 255, 0.08), transparent 70%);
+  mix-blend-mode: screen;
+  animation: vq-glow 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes vq-drift-in    { from { transform: scale(1.04) translate3d(0, 0, 0); }      to { transform: scale(1.16) translate3d(-1.5%, -1%, 0); } }
+@keyframes vq-drift-left  { from { transform: scale(1.12) translate3d(2%, 0, 0); }     to { transform: scale(1.12) translate3d(-2%, -1%, 0); } }
+@keyframes vq-drift-out   { from { transform: scale(1.16) translate3d(-1%, -1%, 0); }  to { transform: scale(1.04) translate3d(1%, 0, 0); } }
+@keyframes vq-drift-right { from { transform: scale(1.12) translate3d(-2%, 0.5%, 0); } to { transform: scale(1.14) translate3d(2%, -0.5%, 0); } }
+@keyframes vq-glow { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .vq-home-hero__slide img,
+  .vq-home-hero__slide::after { animation: none; }
+}
+/* A slide's video covers its image; the image shows until the video loads. */
+.vq-home-hero__slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vq-home-hero__label { letter-spacing: 0.06em; font-weight: 700; }
 .vq-badge { background: var(--vq-chip-bg); border-color: var(--vq-chip-bg); color: var(--vq-chip-fg); font-weight: 500; letter-spacing: 0.04em; }
 
