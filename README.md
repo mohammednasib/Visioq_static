@@ -36,6 +36,28 @@ dashboard with sample data.
 `<head>` and there is no theme button. The colours are at the top of
 `css/theme.css` (website) and `css/portal.css` (portal preview).
 
+**Immersive layer:** `js/immersive.js` + `css/immersive.css` add smooth
+scrolling (Lenis), scroll reveals and counters (GSAP ScrollTrigger), a custom
+cursor, magnetic buttons, page fades, a loader on the home page and a
+real-time 3D "Q" (Three.js) built from the logo shape. The Q appears in the
+hero of every page: on the home page it stays on screen and opens into pieces
+as you scroll; on the other pages it sits beside the hero headline and scrolls
+away with it. The libraries are local
+files in `js/vendor/`, so nothing loads from a CDN. It is an enhancement: with
+no JavaScript or no WebGL the pages work as before, and visitors who ask for
+reduced motion get one still frame and no animation. The 3D part needs the site
+served over http (as the bench does); opened straight from disk, browsers block
+it and the hero falls back to the pictures.
+
+*Replacing the 3D model:* the Q is drawn in code by `buildQ()` at the bottom of
+`js/immersive.js`. Change the numbers there (ring radii, number of blocks,
+materials), or swap the function for one that returns `{ group, parts, setOpen }`:
+`group` is the object shown, `parts` the pieces that fly apart on scroll, and
+`setOpen(true/false)` switches between the smooth ring and its cut-up pieces.
+The proportions are measured from the logo (`img/brand/q-symbol.png`).
+The Q stays VisioQ lime on every slide; its gradient is `Q_GRADIENT` near the
+middle of the file.
+
 **Hero motion:** each home-page slide's image drifts and zooms slowly (the
 "Living stills" rules in `css/theme.css`). Optionally, a slide plays a
 background video instead when its file

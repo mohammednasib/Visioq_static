@@ -166,6 +166,18 @@ const HOME_MEDIA = [
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
+// Shown while the 3D hero loads; js/immersive.js counts it up and removes it.
+// Without JavaScript it is never shown.
+function homeLoader(ctx) {
+  return `
+      <div class="vq-loader" data-loader aria-hidden="true">
+        <img src="${ctx.img("brand/logo.png")}" alt="" class="vq-loader__logo">
+        <span class="vq-loader__count" data-loader-count>0%</span>
+        <span class="vq-loader__label">Loading experience</span>
+      </div>
+      <noscript><style>.vq-loader { display: none; }</style></noscript>`;
+}
+
 function homeHero(ctx) {
   const first = SLIDES[0];
   return `
@@ -534,7 +546,7 @@ export function home(ctx) {
       title: "Security & Technology Solutions Qatar",
       description: "VisioQ — MOI SSD approved CCTV, access control, ELV, AV and physical security solutions across Qatar. 1000+ projects completed.",
     },
-    html: [homeHero, homeTrust, homeCompany, homeSolutions, homeCredentials, homeWhy, homeMedia, homeQuote]
+    html: [homeLoader, homeHero, homeTrust, homeCompany, homeSolutions, homeCredentials, homeWhy, homeMedia, homeQuote]
       .map((section) => section(ctx)).join("\n"),
   };
 }
