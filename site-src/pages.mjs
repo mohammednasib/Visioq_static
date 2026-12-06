@@ -164,7 +164,6 @@ const HOME_MEDIA = [
   { type: "insight", badge: "Insight", title: "A Practical Guide to ELV Planning", meta: "5 min read • Technical", image: "home/media-insight.jpg", to: "/media/news" },
 ];
 
-const pad2 = (n) => String(n).padStart(2, "0");
 
 // Shown while the 3D hero loads; js/immersive.js counts it up and removes it.
 // Without JavaScript it is never shown.
@@ -194,7 +193,7 @@ function homeHero(ctx) {
         <div class="vq-home-hero__fade"></div>
 
         <div class="vq-home-hero__content vq-wrap">
-          <p class="vq-badge vq-home-hero__animate" data-slide-badge>Slide 01 / ${pad2(SLIDES.length)} - ${esc(first.discipline)}</p>
+          <p class="vq-badge vq-home-hero__animate" data-slide-badge>${esc(first.discipline)}</p>
           <div class="vq-home-hero__text vq-home-hero__animate">
             <p class="vq-home-hero__label" data-slide-label>${esc(first.label)}</p>
             <h1 class="vq-home-hero__title" data-slide-title>${esc(first.title)}</h1>

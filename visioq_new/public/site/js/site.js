@@ -112,7 +112,6 @@
     var index = 0;
     var paused = false;
     var timer = null;
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
     var schedule = function () {
       clearTimeout(timer);
@@ -151,7 +150,7 @@
         dot.setAttribute("aria-current", String(i === index));
       });
 
-      parts.badge.textContent = "Slide " + pad(index + 1) + " / " + pad(count) + " - " + data.discipline;
+      parts.badge.textContent = data.discipline;
       parts.label.textContent = data.label;
       parts.title.textContent = data.title;
       parts.description.textContent = data.description;
